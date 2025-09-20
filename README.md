@@ -1,6 +1,6 @@
-# Argon ONE V3 M2 Case for Raspberry Pi 5
+# [Argon ONE V3 M2 Case](https://www.google.com/search?client=ubuntu-sn&channel=fs&q=Argon+ONE+V3+M2+Case) for Raspberry Pi 5
 
-This is a complete installation solution for the **Argon ONE V3 M2 NVMe Case** fan control and power button daemon on Arch Linux ARM for Raspberry Pi 5.
+This is a complete installation solution for the **[Argon ONE V3 M2 NVMe Case](https://www.google.com/search?client=ubuntu-sn&channel=fs&q=Argon+ONE+V3+M2+Case)** fan control and power button daemon on Arch Linux ARM for Raspberry Pi 5.
 
 ## What's Included
 
