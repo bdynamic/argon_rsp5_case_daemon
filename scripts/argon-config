@@ -1,0 +1,72 @@
+#!/bin/bash
+
+echo "=========================="
+echo " Argon Configuration Tool"
+echo "=========================="
+echo
+
+mainloop=1
+while [ $mainloop -eq 1 ]; do
+    echo "Options:"
+    echo "  1. Fan Configuration"
+    echo "  2. System Information"
+    echo "  3. Uninstall"
+    echo "  0. Exit"
+    echo
+    echo -n "Select option (0-3): "
+    read -r choice
+
+    case $choice in
+        0)
+            echo "Goodbye!"
+            mainloop=0
+            ;;
+        1)
+            /etc/argon/argonone-fanconfig.sh
+            ;;
+        2)
+            echo
+            echo "System Information:"
+            echo "-------------------"
+            echo -n "CPU Temperature: "
+            temp=$(cat /sys/class/thermal/thermal_zone0/temp)
+            echo "$((temp/1000))°C"
+
+            if [ -f /sys/class/i2c-adapter/i2c-1/1-001a/hwmon/hwmon*/temp1_input ]; then
+                echo -n "Case Temperature: "
+                casetemp=$(cat /sys/class/i2c-adapter/i2c-1/1-001a/hwmon/hwmon*/temp1_input 2>/dev/null)
+                if [ -n "$casetemp" ]; then
+                    echo "$((casetemp/1000))°C"
+                else
+                    echo "Not available"
+                fi
+            fi
+
+            echo -n "I2C Status: "
+            if i2cdetect -y 1 2>/dev/null | grep -q "1a"; then
+                echo "Argon controller detected (0x1a)"
+            else
+                echo "No controller found"
+            fi
+            echo
+            ;;
+        3)
+            echo "Uninstall Argon software?"
+            echo -n "Are you sure? (y/n): "
+            read -r confirm
+            if [ "$confirm" = "y" ] || [ "$confirm" = "Y" ]; then
+                systemctl stop argononed.service
+                systemctl disable argononed.service
+                rm -f /usr/lib/systemd/system/argononed.service
+                rm -f /etc/argononed.conf
+                rm -rf /etc/argon
+                rm -f /usr/bin/argon-config
+                echo "Uninstallation completed."
+                mainloop=0
+            fi
+            ;;
+        *)
+            echo "Invalid option"
+            ;;
+    esac
+done
